@@ -1,0 +1,11 @@
+experiment: bike-demand
+registered_model: bike-demand
+alias: production
+seed: 42
+ridge:
+  alpha: 1.0
+gradient_boosting:
+  learning_rate: 0.05
+  max_iter: 500
+  max_leaf_nodes: 31
+  min_samples_leaf: 40

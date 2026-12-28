@@ -1,0 +1,93 @@
+{
+  "champion": "boosting",
+  "features": [
+    "season",
+    "yr",
+    "mnth",
+    "hr",
+    "holiday",
+    "weekday",
+    "workingday",
+    "weathersit",
+    "temp",
+    "atemp",
+    "hum",
+    "windspeed"
+  ],
+  "registered_version": "1",
+  "passes_gate": true,
+  "test": {
+    "champion": {
+      "mae": 37.877186550392956,
+      "rmse": 59.72263926686791
+    },
+    "baseline_profile": {
+      "mae": 125.53846712016272,
+      "rmse": 168.5505287861052
+    },
+    "baseline_last_week": {
+      "mae": 55.997735507246375,
+      "rmse": 97.89196342715366
+    }
+  },
+  "comparison": [
+    {
+      "name": "baseline_profile",
+      "valid": {
+        "mae": 122.70599125434178,
+        "rmse": 165.7197422309519
+      }
+    },
+    {
+      "name": "baseline_last_week",
+      "valid": {
+        "mae": 61.344115202719976,
+        "rmse": 106.14527395241984
+      }
+    },
+    {
+      "name": "ridge",
+      "train": {
+        "mae": 54.76136743932619,
+        "rmse": 76.97383589754229
+      },
+      "valid": {
+        "mae": 106.26171114317751,
+        "rmse": 134.88188764828598
+      }
+    },
+    {
+      "name": "boosting",
+      "train": {
+        "mae": 14.927189542351742,
+        "rmse": 23.65065574066457
+      },
+      "valid": {
+        "mae": 35.944024288663655,
+        "rmse": 59.02667029510911
+      }
+    },
+    {
+      "name": "ridge_lags",
+      "train": {
+        "mae": 39.03048407164713,
+        "rmse": 59.08085042400017
+      },
+      "valid": {
+        "mae": 62.694875858394134,
+        "rmse": 88.2264161428393
+      }
+    },
+    {
+      "name": "boosting_lags",
+      "train": {
+        "mae": 15.070937952895703,
+        "rmse": 23.47028674627157
+      },
+      "valid": {
+        "mae": 40.264076306629086,
+        "rmse": 63.165598987282046
+      }
+    }
+  ]
+}

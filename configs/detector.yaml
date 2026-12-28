@@ -1,0 +1,8 @@
+# Fixed before evaluating. Do not tune them on the reported results.
+calibration_fraction: 0.15
+window: 288          # one day of 5-minute points
+static_k: 3.0
+zscore_threshold: 4.0
+forest_quantile: 0.995
+min_consecutive: 2
+seed: 42

@@ -1,0 +1,37 @@
+{
+  "config": {
+    "calibration_fraction": 0.15,
+    "window": 288,
+    "static_k": 3.0,
+    "zscore_threshold": 4.0,
+    "forest_quantile": 0.995,
+    "min_consecutive": 2,
+    "seed": 42
+  },
+  "results": {
+    "static_threshold": {
+      "events": 30,
+      "detected": 17,
+      "event_recall": 0.567,
+      "point_precision": 0.181,
+      "false_alarms_per_day": 0.58,
+      "median_delay_minutes": 505.0
+    },
+    "rolling_zscore": {
+      "events": 30,
+      "detected": 12,
+      "event_recall": 0.4,
+      "point_precision": 0.545,
+      "false_alarms_per_day": 0.21,
+      "median_delay_minutes": 505.0
+    },
+    "isolation_forest": {
+      "events": 30,
+      "detected": 14,
+      "event_recall": 0.467,
+      "point_precision": 0.361,
+      "false_alarms_per_day": 1.125,
+      "median_delay_minutes": 505.0
+    }
+  }
+}

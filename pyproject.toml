@@ -5,9 +5,11 @@ description = "Self-Healing ML Platform: AIOps + MLOps"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "mlflow-skinny==3.19.0",
     "pandas>=2.2",
     "pydantic-settings>=2.6",
     "pyyaml>=6.0",
+    "scikit-learn>=1.6",
 ]
 
 [dependency-groups]

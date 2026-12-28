@@ -1,4 +1,6 @@
-.PHONY: data eda setup format lint test check up down ps logs health
+.PHONY: train detectors data eda setup format lint test check up down ps logs health
+
+export MLFLOW_DISABLE_TELEMETRY := true
 
 setup:
 	uv sync
@@ -39,3 +41,9 @@ data:
 
 eda:
 	PYTHONPATH=src uv run python scripts/eda_summary.py
+
+train:
+	PYTHONPATH=src uv run python scripts/train.py
+
+detectors:
+	PYTHONPATH=src uv run python scripts/evaluate_detectors.py

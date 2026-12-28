@@ -1,0 +1,7 @@
+name,valid.mae,valid.rmse,train.mae,train.rmse
+baseline_profile,122.706,165.720,,
+baseline_last_week,61.344,106.145,,
+ridge,106.262,134.882,54.761,76.974
+boosting,35.944,59.027,14.927,23.651
+ridge_lags,62.695,88.226,39.030,59.081
+boosting_lags,40.264,63.166,15.071,23.470

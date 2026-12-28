@@ -3,7 +3,7 @@
 A demand prediction API that monitors itself, detects failures and model degradation,
 and applies a controlled fix.
 
-**Status:** Phase 2 of 5, data contracts, temporal split and exploration.
+**Status:** Phase 3 of 5, demand models, MLflow registry and anomaly detector benchmark.
 
 ## Quickstart (Linux / WSL)
 
@@ -16,6 +16,8 @@ make data      # download Bike Sharing and NAB
 make eda       # data summary in docs/
 make up        # start Prometheus, Grafana and MLflow
 make health
+make train     # compare models and register the champion
+make detectors # benchmark anomaly detectors on NAB
 ```
 
 | Service | URL |
