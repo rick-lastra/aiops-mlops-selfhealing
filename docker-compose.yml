@@ -85,6 +85,45 @@ services:
       timeout: 5s
       retries: 12
 
+  healer:
+    build: .
+    command:
+      - uv
+      - run
+      - --no-dev
+      - python
+      - scripts/run_healer.py
+      - --config
+      - configs/healing.yaml
+      - --metrics-port
+      - "9100"
+    environment:
+      API_URL: http://api:8000
+      PROMETHEUS_URL: http://prometheus:9090
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      MODEL_NAME: bike-demand
+      MODEL_ALIAS: production
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-}
+      HEALING_AUDIT_LOG: /app/docs/healing_events.jsonl
+    ports:
+      - "127.0.0.1:9100:9100"
+    depends_on:
+      prometheus:
+        condition: service_healthy
+      mlflow:
+        condition: service_healthy
+      api:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:9100/metrics')"
+      interval: 15s
+      timeout: 5s
+      retries: 8
+
 volumes:
   prometheus_data:
   grafana_data:

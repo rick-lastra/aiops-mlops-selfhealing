@@ -1,4 +1,4 @@
-.PHONY: train detectors data eda setup format lint test check up down ps logs health predict-smoke
+.PHONY: train detectors data eda setup format lint test check up down ps logs health predict-smoke heal heal-once
 
 export MLFLOW_DISABLE_TELEMETRY := true
 
@@ -37,6 +37,13 @@ health:
 	@curl -fsS http://localhost:5000/health && echo
 	@curl -fsS http://localhost:8000/health && echo
 	@curl -fsS http://localhost:8000/ready && echo
+	@curl -fsS http://localhost:9100/metrics | head -n 5 && echo
+
+heal:
+	PYTHONPATH=src uv run python scripts/run_healer.py --config configs/healing.yaml
+
+heal-once:
+	PYTHONPATH=src uv run python scripts/run_healer.py --config configs/healing.yaml --once --dry-run
 
 predict-smoke:
 	@curl -fsS -X POST http://localhost:8000/predict \

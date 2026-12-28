@@ -14,6 +14,8 @@ COPY pyproject.toml uv.lock README.md ./
 RUN uv sync --frozen --no-dev
 
 COPY src ./src
+COPY configs ./configs
+COPY scripts ./scripts
 COPY models/model_metadata.json ./models/model_metadata.json
 
 EXPOSE 8000

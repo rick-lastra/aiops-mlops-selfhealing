@@ -1,0 +1,14 @@
+# Controlled self-healing policy and detection thresholds.
+check_interval_seconds: 15
+cooldown_seconds: 60
+max_actions_per_hour: 4
+min_consecutive_anomalies: 2
+history_window: 30
+zscore_threshold: 4.0
+error_rate_threshold: 0.05
+p95_latency_threshold_seconds: 1.0
+prediction_mean_min: 0.0
+prediction_mean_max: 1000.0
+verify_timeout_seconds: 10
+request_timeout_seconds: 5
+dry_run: false
