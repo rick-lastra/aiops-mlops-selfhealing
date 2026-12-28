@@ -16,6 +16,17 @@ mlruns/
 mlartifacts/
 logs/
 backups/
+docs/healing_events.jsonl
+*.log
+
+# Coverage
+.coverage
+coverage.xml
+htmlcov/
+
+# OS
+.DS_Store
+Thumbs.db
 
 # Heavy model binaries
 *.joblib

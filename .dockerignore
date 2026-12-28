@@ -1,0 +1,39 @@
+# Version control
+.git
+.gitignore
+.github
+
+# Local secrets and environment
+.env
+.env.*
+!.env.example
+
+# Python / virtualenv / caches
+.venv
+__pycache__
+*.py[cod]
+.pytest_cache
+.ruff_cache
+.coverage
+coverage.xml
+htmlcov
+
+# Local data, logs, and artifacts
+data
+logs
+backups
+mlflow.db
+mlruns
+mlartifacts
+docs/capturas
+docs/healing_events.jsonl
+*.joblib
+*.pkl
+*.pt
+*.onnx
+*.log
+
+# IDE / OS
+.vscode
+.DS_Store
+Thumbs.db

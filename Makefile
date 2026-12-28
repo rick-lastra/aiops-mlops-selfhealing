@@ -1,4 +1,4 @@
-.PHONY: train detectors data eda setup format lint test check up down ps logs health predict-smoke heal heal-once
+.PHONY: train detectors data eda setup format lint hygiene test check up down ps logs health predict-smoke heal heal-once
 
 export MLFLOW_DISABLE_TELEMETRY := true
 
@@ -14,10 +14,13 @@ lint:
 	uv run ruff format --check .
 	uv run ruff check .
 
+hygiene:
+	uv run python scripts/check_hygiene.py
+
 test:
 	uv run pytest
 
-check: format lint test
+check: format lint hygiene test
 
 up:
 	docker compose up -d --build --wait

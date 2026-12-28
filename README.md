@@ -3,7 +3,7 @@
 A demand prediction API that monitors itself, detects failures and model degradation,
 and applies a controlled fix.
 
-**Status:** Phase 5 of 5, controlled self-healing loop (monitor, detect, decide, remediate, verify).
+**Status:** Phase 6 of 6, repository hygiene rules, CI pipeline, and evidence verification.
 
 ## Quickstart (Linux / WSL)
 
@@ -11,7 +11,8 @@ Requirements: Python 3.12, [uv](https://docs.astral.sh/uv/), Docker with Compose
 
 ```bash
 make setup         # install dependencies and create .env
-make check         # format, lint and test
+make check         # format, lint, hygiene and test
+make hygiene       # verify secrets, artifacts, Docker and evidence rules
 make data          # download Bike Sharing and NAB
 make eda           # data summary in docs/
 make up            # build and start Prometheus, Grafana, MLflow, API and healer
@@ -50,6 +51,15 @@ Configured via [`configs/healing.yaml`](configs/healing.yaml):
 | `POST` | `/admin/reload` | Reload active model alias from MLflow (`X-Admin-Token` if configured) |
 | `GET` | `/metrics` | Prometheus metrics |
 
+### Repository Hygiene (`scripts/check_hygiene.py`)
+
+Automated checks run via `make hygiene` and in GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)):
+
+- **Secrets & environment**: `.env` is gitignored and never tracked; `.env.example` documents `GRAFANA_ADMIN_USER`, `GRAFANA_ADMIN_PASSWORD`, and `ADMIN_TOKEN` with placeholder values only; tracked text files are scanned for common key/token patterns.
+- **Artifacts & build context**: `.gitignore` and `.dockerignore` exclude local data, caches, virtualenvs, heavy model binaries (`*.joblib`, `*.pkl`, `*.pt`, `*.onnx`), databases, and runtime logs (`docs/healing_events.jsonl`); tracked files must stay under 512 KB.
+- **Container hardening**: `Dockerfile` and `docker-compose.yml` pin all image tags (no `:latest`), define healthchecks on every service, and bind ports strictly to `127.0.0.1`.
+- **Evidence integrity**: every screenshot referenced in `README.md` exists in `docs/capturas/` as a valid non-empty PNG, with no orphaned screenshots.
+
 ## Evidence / Evidencias
 
 ### Phase 1 — Local Observability Stack
@@ -81,6 +91,12 @@ Configured via [`configs/healing.yaml`](configs/healing.yaml):
 |---|---|
 | Prometheus Targets (`api`, `healer`, `prometheus` UP) | ![Phase 5 Prometheus Targets](docs/capturas/fase5-prometheus-targets.png) |
 | Grafana Self-Healing Controller Dashboard | ![Phase 5 Grafana Healer](docs/capturas/fase5-grafana-healer.png) |
+
+### Phase 6 — Hygiene Rules & CI
+
+| View | Capture |
+|---|---|
+| `make check` (format, lint, hygiene & tests) | ![Phase 6 Make Check](docs/capturas/fase6-make-check.png) |
 
 ## Resumen en español
 
