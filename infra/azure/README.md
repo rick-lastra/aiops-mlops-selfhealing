@@ -4,7 +4,8 @@ This folder defines a minimal, secret-free **Azure Container Apps** deployment f
 
 ## Architecture
 
-- **Azure Container Registry (`acr`)**: stores immutable images tagged with the Git commit SHA (`adminUserEnabled: false`, pulled via managed identity).
+- **Azure Container Registry (`acr`)**: stores immutable images tagged with the Git commit SHA (`adminUserEnabled: false`).
+- **User-Assigned Managed Identity (`pull-id`)**: granted `AcrPull` on `acr` so both Container Apps pull images without static credentials.
 - **Log Analytics Workspace**: centralized structured logs for both apps (`30` days retention).
 - **Container App `api`**: external HTTPS ingress on port `8000`, `/health` liveness probe, `/ready` readiness probe, auto-scale `1..3` replicas.
 - **Container App `healer`**: internal ingress on port `9100` (metrics only), single replica (`min=1, max=1`) to avoid competing remediation loops.
@@ -23,16 +24,31 @@ Enable deployment by setting repository variable `AZURE_ENABLED=true` and config
 | Variable | `AZURE_API_APP` | Container App name for `api` |
 | Variable | `AZURE_HEALER_APP` | Container App name for `healer` |
 
-## Manual Provisioning
+## Option A — Validate IaC Without Keeping Cloud Resources Running
 
-```bash
+From **Windows PowerShell** (or Bash):
+
+```powershell
+az bicep build --file infra/azure/main.bicep
 az group create --name rg-selfhealing-dev --location eastus
+az deployment group validate --resource-group rg-selfhealing-dev --template-file infra/azure/main.bicep --parameters acrName=selfhealingdevacr imageTag=f3f5741 mlflowTrackingUri=https://mlflow.example.com prometheusUrl=https://prometheus.example.com adminToken=placeholder
+az group delete --name rg-selfhealing-dev --yes
+```
 
-az deployment group create \
-  --resource-group rg-selfhealing-dev \
-  --template-file infra/azure/main.bicep \
-  --parameters imageTag=<git-sha> \
-               mlflowTrackingUri=https://<mlflow-host> \
-               prometheusUrl=https://<prometheus-host> \
-               adminToken=<secret>
+## Option B — Temporary Live Provisioning (PowerShell)
+
+Use a globally unique ACR name (lowercase alphanumeric, no hyphens):
+
+```powershell
+$ACR = "selfhealingdevacr$((Get-Random -Minimum 100 -Maximum 999))"
+az group create --name rg-selfhealing-dev --location eastus
+az acr create --resource-group rg-selfhealing-dev --name $ACR --sku Basic --admin-enabled false
+az acr build --registry $ACR --image selfhealing-api:f3f5741 .
+az deployment group create --resource-group rg-selfhealing-dev --template-file infra/azure/main.bicep --parameters acrName=$ACR imageTag=f3f5741 mlflowTrackingUri=https://mlflow.example.com prometheusUrl=https://prometheus.example.com adminToken=demo-token-change-me
+```
+
+When finished capturing evidence, delete everything to avoid charges:
+
+```powershell
+az group delete --name rg-selfhealing-dev --yes
 ```

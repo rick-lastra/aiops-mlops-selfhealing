@@ -11,6 +11,9 @@ param projectName string = 'selfhealing'
 @description('Environment label (dev, staging, prod).')
 param environment string = 'dev'
 
+@description('Globally unique Azure Container Registry name (lowercase alphanumeric, 5-50 chars).')
+param acrName string = replace('${projectName}${environment}acr', '-', '')
+
 @description('Container image tag to deploy (commit SHA recommended, never latest).')
 param imageTag string
 
@@ -25,7 +28,10 @@ param prometheusUrl string
 param adminToken string
 
 var namePrefix = '${projectName}-${environment}'
-var acrName = replace('${projectName}${environment}acr', '-', '')
+var acrPullRoleId = subscriptionResourceId(
+  'Microsoft.Authorization/roleDefinitions',
+  '7f951dda-4ed3-4680-a7ca-43fe172d538d'
+)
 var imageName = '${acr.properties.loginServer}/selfhealing-api:${imageTag}'
 
 resource logAnalytics 'Microsoft.OperationalInsights/workspaces@2023-09-01' = {
@@ -51,6 +57,21 @@ resource acr 'Microsoft.ContainerRegistry/registries@2023-11-01-preview' = {
   }
 }
 
+resource pullIdentity 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' = {
+  name: '${namePrefix}-pull-id'
+  location: location
+}
+
+resource acrPullAssignment 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  name: guid(acr.id, pullIdentity.id, acrPullRoleId)
+  scope: acr
+  properties: {
+    principalId: pullIdentity.properties.principalId
+    principalType: 'ServicePrincipal'
+    roleDefinitionId: acrPullRoleId
+  }
+}
+
 resource env 'Microsoft.App/managedEnvironments@2024-03-01' = {
   name: '${namePrefix}-env'
   location: location
@@ -68,8 +89,12 @@ resource env 'Microsoft.App/managedEnvironments@2024-03-01' = {
 resource apiApp 'Microsoft.App/containerApps@2024-03-01' = {
   name: '${namePrefix}-api'
   location: location
+  dependsOn: [acrPullAssignment]
   identity: {
-    type: 'SystemAssigned'
+    type: 'UserAssigned'
+    userAssignedIdentities: {
+      '${pullIdentity.id}': {}
+    }
   }
   properties: {
     managedEnvironmentId: env.id
@@ -89,7 +114,7 @@ resource apiApp 'Microsoft.App/containerApps@2024-03-01' = {
       registries: [
         {
           server: acr.properties.loginServer
-          identity: 'system'
+          identity: pullIdentity.id
         }
       ]
     }
@@ -134,8 +159,12 @@ resource apiApp 'Microsoft.App/containerApps@2024-03-01' = {
 resource healerApp 'Microsoft.App/containerApps@2024-03-01' = {
   name: '${namePrefix}-healer'
   location: location
+  dependsOn: [acrPullAssignment]
   identity: {
-    type: 'SystemAssigned'
+    type: 'UserAssigned'
+    userAssignedIdentities: {
+      '${pullIdentity.id}': {}
+    }
   }
   properties: {
     managedEnvironmentId: env.id
@@ -155,7 +184,7 @@ resource healerApp 'Microsoft.App/containerApps@2024-03-01' = {
       registries: [
         {
           server: acr.properties.loginServer
-          identity: 'system'
+          identity: pullIdentity.id
         }
       ]
     }

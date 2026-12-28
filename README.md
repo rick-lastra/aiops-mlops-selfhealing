@@ -100,12 +100,14 @@ Automated checks run via `make hygiene` and in GitHub Actions ([`.github/workflo
 | Prometheus Targets (`api`, `healer`, `prometheus` UP) | ![Phase 5 Prometheus Targets](docs/capturas/fase5-prometheus-targets.png) |
 | Grafana Self-Healing Controller Dashboard | ![Phase 5 Grafana Healer](docs/capturas/fase5-grafana-healer.png) |
 
-### Phase 6 — Hygiene Rules & CI
+### Phase 6 — Azure, CI/CD & Hygiene
 
 | View | Capture |
 |---|---|
 | `make check` (format, lint, hygiene & tests) | ![Phase 6 Make Check](docs/capturas/fase6-make-check.png) |
 | GitHub Actions CI (`quality` job) | ![Phase 6 GitHub Actions](docs/capturas/fase6-github-actions.png) |
+| Azure Resource Group (`rg-selfhealing-dev`) | ![Phase 6 Azure Resources](docs/capturas/fase6-azure-resources.png) |
+| Azure Deployment & Resource Summary | ![Phase 6 Azure Deployment](docs/capturas/fase6-azure-deployment.png) |
 
 ## Resumen en español
 
