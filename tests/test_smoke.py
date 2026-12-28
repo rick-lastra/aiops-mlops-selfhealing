@@ -25,9 +25,12 @@ def test_settings_read_environment(monkeypatch):
 def test_services_are_pinned_local_only_and_healthchecked():
     services = load_yaml("docker-compose.yml")["services"]
 
-    assert set(services) == {"prometheus", "grafana", "mlflow"}
+    assert set(services) == {"prometheus", "grafana", "mlflow", "api"}
     for service in services.values():
-        assert ":" in service["image"] and not service["image"].endswith(":latest")
+        if "image" in service:
+            assert ":" in service["image"] and not service["image"].endswith(":latest")
+        else:
+            assert "build" in service
         assert "healthcheck" in service
         assert all(port.startswith("127.0.0.1:") for port in service["ports"])
 

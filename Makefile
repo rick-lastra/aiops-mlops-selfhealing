@@ -1,4 +1,4 @@
-.PHONY: train detectors data eda setup format lint test check up down ps logs health
+.PHONY: train detectors data eda setup format lint test check up down ps logs health predict-smoke
 
 export MLFLOW_DISABLE_TELEMETRY := true
 
@@ -20,7 +20,7 @@ test:
 check: format lint test
 
 up:
-	docker compose up -d --wait
+	docker compose up -d --build --wait
 
 down:
 	docker compose down
@@ -35,6 +35,13 @@ health:
 	@curl -fsS http://localhost:9090/-/healthy && echo
 	@curl -fsS http://localhost:3000/api/health && echo
 	@curl -fsS http://localhost:5000/health && echo
+	@curl -fsS http://localhost:8000/health && echo
+	@curl -fsS http://localhost:8000/ready && echo
+
+predict-smoke:
+	@curl -fsS -X POST http://localhost:8000/predict \
+		-H "Content-Type: application/json" \
+		-d '{"season":1,"yr":1,"mnth":1,"hr":8,"holiday":0,"weekday":3,"workingday":1,"weathersit":1,"temp":0.3,"atemp":0.3,"hum":0.5,"windspeed":0.2}' && echo
 
 data:
 	PYTHONPATH=src uv run python scripts/download_data.py

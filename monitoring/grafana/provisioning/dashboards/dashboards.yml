@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: selfhealing
+    orgId: 1
+    folder: Self-Healing ML
+    type: file
+    disableDeletion: false
+    editable: true
+    options:
+      path: /etc/grafana/provisioning/dashboards
