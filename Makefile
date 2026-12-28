@@ -1,4 +1,4 @@
-.PHONY: train detectors data eda setup format lint hygiene test check up down ps logs health predict-smoke heal heal-once
+.PHONY: train detectors drift data eda setup format lint hygiene test check up down ps logs health predict-smoke heal heal-once
 
 export MLFLOW_DISABLE_TELEMETRY := true
 
@@ -64,3 +64,6 @@ train:
 
 detectors:
 	PYTHONPATH=src uv run python scripts/evaluate_detectors.py
+
+drift:
+	PYTHONPATH=src uv run python scripts/run_drift_report.py

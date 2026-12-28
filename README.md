@@ -3,7 +3,7 @@
 A demand prediction API that monitors itself, detects failures and model degradation,
 and applies a controlled fix.
 
-**Status:** Phase 6 of 6, repository hygiene rules, CI pipeline, and evidence verification.
+**Status:** Phase 6 of 6 — Azure deployment blueprint, CI/CD, Evidently drift monitoring, Model Card, and hygiene rules.
 
 ## Quickstart (Linux / WSL)
 
@@ -21,6 +21,7 @@ make predict-smoke # send a sample prediction request
 make heal-once     # run one dry-run self-healing check locally
 make train         # compare models and register the champion
 make detectors     # benchmark anomaly detectors on NAB
+make drift         # compute data drift summary (PSI + Evidently HTML if installed)
 ```
 
 | Service | URL |
@@ -50,6 +51,13 @@ Configured via [`configs/healing.yaml`](configs/healing.yaml):
 | `POST` | `/predict` | Predict hourly bike demand (`bike-demand@production`) |
 | `POST` | `/admin/reload` | Reload active model alias from MLflow (`X-Admin-Token` if configured) |
 | `GET` | `/metrics` | Prometheus metrics |
+
+### Phase 6 — Azure, CI/CD, Evidently & Model Card
+
+- **Azure deployment blueprint:** [`infra/azure/main.bicep`](infra/azure/main.bicep) provisions ACR (`adminUserEnabled: false`), Log Analytics, and Azure Container Apps for `api` (HTTPS, `/health` & `/ready` probes) and `healer` (internal metrics, single replica). See [`infra/azure/README.md`](infra/azure/README.md).
+- **CI/CD:** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs lint, hygiene, and tests on every push/PR; [`.github/workflows/cd-azure.yml`](.github/workflows/cd-azure.yml) builds/pushes to ACR and updates Container Apps via OIDC (`AZURE_ENABLED=true`).
+- **Drift monitoring (Evidently + PSI):** `make drift` runs [`scripts/run_drift_report.py`](scripts/run_drift_report.py) comparing `test` vs. `drift_sim`, writing [`docs/drift_summary.json`](docs/drift_summary.json) (and `docs/drift_report.html` when `evidently` is installed via `uv add evidently`).
+- **Model Card:** [`docs/model_card.md`](docs/model_card.md) documents `bike-demand@production` metrics, temporal splits, detector trade-offs, limitations, and governance triggers.
 
 ### Repository Hygiene (`scripts/check_hygiene.py`)
 
@@ -97,6 +105,7 @@ Automated checks run via `make hygiene` and in GitHub Actions ([`.github/workflo
 | View | Capture |
 |---|---|
 | `make check` (format, lint, hygiene & tests) | ![Phase 6 Make Check](docs/capturas/fase6-make-check.png) |
+| GitHub Actions CI (`quality` job) | ![Phase 6 GitHub Actions](docs/capturas/fase6-github-actions.png) |
 
 ## Resumen en español
 

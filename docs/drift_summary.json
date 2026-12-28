@@ -1,0 +1,114 @@
+{
+  "reference_rows": 2208,
+  "current_rows": 2168,
+  "psi_threshold": 0.2,
+  "dataset_drift_detected": true,
+  "drifted_features_count": 3,
+  "total_features": 12,
+  "drifted_features": [
+    "mnth",
+    "temp",
+    "atemp"
+  ],
+  "features": [
+    {
+      "feature": "season",
+      "psi": 0.0,
+      "ref_mean": 3.087,
+      "cur_mean": 3.6375,
+      "mean_shift_ratio": 0.1783,
+      "drifted": false
+    },
+    {
+      "feature": "yr",
+      "psi": 0.0,
+      "ref_mean": 1.0,
+      "cur_mean": 1.0,
+      "mean_shift_ratio": 0.0,
+      "drifted": false
+    },
+    {
+      "feature": "mnth",
+      "psi": 4.4271,
+      "ref_mean": 7.9891,
+      "cur_mean": 11.0157,
+      "mean_shift_ratio": 0.3788,
+      "drifted": true
+    },
+    {
+      "feature": "hr",
+      "psi": 0.0001,
+      "ref_mean": 11.5,
+      "cur_mean": 11.5429,
+      "mean_shift_ratio": 0.0037,
+      "drifted": false
+    },
+    {
+      "feature": "holiday",
+      "psi": 0.0,
+      "ref_mean": 0.0217,
+      "cur_mean": 0.0438,
+      "mean_shift_ratio": 1.0157,
+      "drifted": false
+    },
+    {
+      "feature": "weekday",
+      "psi": 0.0008,
+      "ref_mean": 2.9674,
+      "cur_mean": 3.0055,
+      "mean_shift_ratio": 0.0129,
+      "drifted": false
+    },
+    {
+      "feature": "workingday",
+      "psi": 0.0,
+      "ref_mean": 0.6848,
+      "cur_mean": 0.6684,
+      "mean_shift_ratio": -0.024,
+      "drifted": false
+    },
+    {
+      "feature": "weathersit",
+      "psi": 0.1092,
+      "ref_mean": 1.337,
+      "cur_mean": 1.5092,
+      "mean_shift_ratio": 0.1289,
+      "drifted": false
+    },
+    {
+      "feature": "temp",
+      "psi": 6.1102,
+      "ref_mean": 0.6956,
+      "cur_mean": 0.3869,
+      "mean_shift_ratio": -0.4437,
+      "drifted": true
+    },
+    {
+      "feature": "atemp",
+      "psi": 6.6554,
+      "ref_mean": 0.6456,
+      "cur_mean": 0.3815,
+      "mean_shift_ratio": -0.4092,
+      "drifted": true
+    },
+    {
+      "feature": "hum",
+      "psi": 0.0633,
+      "ref_mean": 0.6332,
+      "cur_mean": 0.6433,
+      "mean_shift_ratio": 0.016,
+      "drifted": false
+    },
+    {
+      "feature": "windspeed",
+      "psi": 0.0374,
+      "ref_mean": 0.1647,
+      "cur_mean": 0.1801,
+      "mean_shift_ratio": 0.0937,
+      "drifted": false
+    }
+  ],
+  "reference_block": "test",
+  "current_block": "drift_sim",
+  "evidently_html_generated": false
+}

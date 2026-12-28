@@ -17,6 +17,7 @@ mlartifacts/
 logs/
 backups/
 docs/healing_events.jsonl
+docs/drift_report.html
 *.log
 
 # Coverage
