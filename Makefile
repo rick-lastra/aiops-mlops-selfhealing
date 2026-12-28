@@ -1,4 +1,4 @@
-.PHONY: setup format lint test check up down ps logs health
+.PHONY: data eda setup format lint test check up down ps logs health
 
 setup:
 	uv sync
@@ -33,3 +33,9 @@ health:
 	@curl -fsS http://localhost:9090/-/healthy && echo
 	@curl -fsS http://localhost:3000/api/health && echo
 	@curl -fsS http://localhost:5000/health && echo
+
+data:
+	PYTHONPATH=src uv run python scripts/download_data.py
+
+eda:
+	PYTHONPATH=src uv run python scripts/eda_summary.py

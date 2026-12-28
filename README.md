@@ -3,7 +3,7 @@
 A demand prediction API that monitors itself, detects failures and model degradation,
 and applies a controlled fix.
 
-**Status:** Phase 1 of 5, foundations and local infrastructure.
+**Status:** Phase 2 of 5, data contracts, temporal split and exploration.
 
 ## Quickstart (Linux / WSL)
 
@@ -12,6 +12,8 @@ Requirements: Python 3.12, [uv](https://docs.astral.sh/uv/), Docker with Compose
 ```bash
 make setup     # install dependencies and create .env
 make check     # format, lint and test
+make data      # download Bike Sharing and NAB
+make eda       # data summary in docs/
 make up        # start Prometheus, Grafana and MLflow
 make health
 ```

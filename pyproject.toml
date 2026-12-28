@@ -4,7 +4,11 @@ version = "0.1.0"
 description = "Self-Healing ML Platform: AIOps + MLOps"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
-dependencies = ["pydantic-settings>=2.6"]
+dependencies = [
+    "pandas>=2.2",
+    "pydantic-settings>=2.6",
+    "pyyaml>=6.0",
+]
 
 [dependency-groups]
 dev = ["pytest>=9.0", "ruff>=0.17", "pyyaml>=6.0"]
