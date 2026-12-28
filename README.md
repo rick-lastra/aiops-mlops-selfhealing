@@ -1,0 +1,28 @@
+# Self-Healing ML Platform: AIOps + MLOps
+
+A demand prediction API that monitors itself, detects failures and model degradation,
+and applies a controlled fix.
+
+**Status:** Phase 1 of 5, foundations and local infrastructure.
+
+## Quickstart (Linux / WSL)
+
+Requirements: Python 3.12, [uv](https://docs.astral.sh/uv/), Docker with Compose v2, make.
+
+```bash
+make setup     # install dependencies and create .env
+make check     # format, lint and test
+make up        # start Prometheus, Grafana and MLflow
+make health
+```
+
+| Service | URL |
+|---|---|
+| Prometheus | http://localhost:9090 |
+| Grafana | http://localhost:3000 |
+| MLflow | http://localhost:5000 |
+
+## Resumen en español
+
+Plataforma que vigila una API de predicción de demanda, detecta fallos y degradación
+del modelo, y aplica una corrección controlada.

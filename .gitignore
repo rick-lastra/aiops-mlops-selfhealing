@@ -1,0 +1,24 @@
+# Secrets
+.env
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Data and experiment artifacts
+data/*
+!data/.gitkeep
+mlflow.db
+mlruns/
+mlartifacts/
+logs/
+backups/
+
+# Heavy model binaries
+*.joblib
+*.pkl
+*.pt
+*.onnx

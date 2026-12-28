@@ -1,0 +1,26 @@
+[project]
+name = "aiops-mlops-selfhealing"
+version = "0.1.0"
+description = "Self-Healing ML Platform: AIOps + MLOps"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = ["pydantic-settings>=2.6"]
+
+[dependency-groups]
+dev = ["pytest>=9.0", "ruff>=0.17", "pyyaml>=6.0"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
